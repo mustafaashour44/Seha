@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5b2a55">
+<title>عشانك وعشان صحتك ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --plum:#5b2a55; --plum-2:#8a4a7d; --plum-soft:#f4e9f2;
+    --rose:#e7a3b7; --rose-soft:#fcf0f4;
+    --sage:#4f8a5f; --sage-soft:#e9f4ec;
+    --amber:#b7791f; --red:#c25b5b; --red-soft:#fbecec;
+    --ink:#2a1d29; --muted:#8b7a89; --line:#efe5ed; --bg:#f8f3f7;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{
+    font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);line-height:1.6;min-height:100vh;
+    background:radial-gradient(900px 500px at 100% -10%,#f3dbe8 0%,transparent 60%),radial-gradient(700px 400px at -10% 10%,#e6eef0 0%,transparent 55%),var(--bg);
+  }
+  button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+  .wrap{max-width:560px;margin:0 auto;padding:16px 14px 40px;display:flex;flex-direction:column;gap:14px}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;border-radius:28px;color:#fff;padding:22px 20px;
+    background:linear-gradient(140deg,#3e1b3b 0%,#5b2a55 45%,#8a4a7d 100%);box-shadow:0 18px 40px -18px rgba(91,42,85,.55)}
+  .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.06)}
+  .hero::before{width:220px;height:220px;left:-70px;top:-90px}
+  .hero::after{width:140px;height:140px;right:-40px;bottom:-60px}
+  .pill{position:relative;display:inline-block;font-size:12px;background:rgba(255,255,255,.14);padding:3px 10px;border-radius:999px;direction:ltr}
+  .hero-main{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;position:relative}
+  .hero h1{font-family:"Reem Kufi",sans-serif;font-size:clamp(21px,6.2vw,32px);line-height:1.3;margin:0;white-space:nowrap}
+  .heart{color:var(--rose);display:inline-block;animation:beat 2.4s ease-in-out infinite;user-select:none}
+  @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}}
+  .hero p{margin:6px 0 0;opacity:.85;font-size:14px}
+  .ring{position:relative;width:96px;height:96px;flex:none}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .lbl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+  .ring .lbl b{font-size:24px}
+  .ring .lbl span{font-size:11px;opacity:.85}
+
+  .card{background:#fff;border-radius:22px;padding:18px;box-shadow:0 1px 0 var(--line),0 10px 30px -22px rgba(60,20,55,.35)}
+  .card h3{margin:0 0 12px;font-size:16px}
+
+  /* day */
+  .day-head{display:flex;align-items:center;gap:8px}
+  .nav{width:38px;height:38px;border-radius:12px;background:var(--plum-soft);color:var(--plum);font-size:20px;display:grid;place-items:center;flex:none;transition:.15s}
+  .nav:disabled{opacity:.3;cursor:default}
+  .nav:not(:disabled):active{transform:scale(.92)}
+  .day-title{flex:1;text-align:center}
+  .day-title small{display:block;color:var(--muted);font-size:12.5px}
+  .day-title h2{margin:0;font-size:19px}
+  .day-title h2 .dt{direction:ltr;display:inline-block}
+  .tag-today{display:inline-block;font-size:11px;background:var(--plum);color:#fff;border-radius:999px;padding:1px 8px;margin-inline-start:6px;vertical-align:middle}
+  .dprog{display:flex;align-items:center;gap:10px;margin:14px 0 12px}
+  .bar{flex:1;height:8px;background:var(--plum-soft);border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--plum-2),var(--rose));border-radius:99px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+  .dprog span{font-size:12.5px;color:var(--muted);white-space:nowrap}
+  .wed-note{background:var(--sage-soft);color:#2f6140;border-radius:14px;padding:8px 12px;font-size:13px;margin-bottom:10px}
+  .note{background:var(--plum-soft);color:var(--plum);border-radius:14px;padding:10px 12px;font-size:13px;margin-bottom:10px;text-align:center}
+
+  .items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .item{width:100%;display:flex;align-items:center;gap:12px;text-align:start;padding:12px;border-radius:16px;border:1.5px solid var(--line);background:#fff;transition:background .2s,border-color .2s,transform .1s}
+  .item:not(:disabled):active{transform:scale(.985)}
+  .item:disabled{cursor:default}
+  .item .ico{width:40px;height:40px;border-radius:12px;background:var(--plum-soft);display:grid;place-items:center;font-size:20px;flex:none}
+  .item .txt{flex:1;min-width:0;font-weight:600;font-size:15.5px}
+  .item .check{width:28px;height:28px;border-radius:50%;border:2px solid #d9c8d5;flex:none;display:grid;place-items:center;transition:.2s}
+  .item .check svg{width:16px;height:16px;stroke:#fff;stroke-width:3;fill:none;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .3s .05s}
+  .item.on{background:var(--rose-soft);border-color:#f0cfdb}
+  .item.on .check{background:var(--plum);border-color:var(--plum)}
+  .item.on .check svg{stroke-dashoffset:0}
+  .item.sidr{border-color:#cfe5d5}
+  .item.sidr .ico{background:var(--sage-soft)}
+  .item.sidr.on{background:var(--sage-soft);border-color:#b9dbc3}
+  .item.sidr.on .check{background:var(--sage);border-color:var(--sage)}
+
+  .msg-inline{margin-top:14px;border-radius:18px;padding:14px 16px;background:linear-gradient(135deg,#fbeef3,#f3eaf7);border:1px solid #f0dbe6;font-size:15px}
+  .msg-inline small{display:block;color:var(--plum-2);font-weight:600;font-size:12px;margin-bottom:2px}
+  .back-today{display:block;margin:12px auto 0;font-size:13px;color:var(--plum);background:var(--plum-soft);border-radius:999px;padding:6px 14px}
+
+  /* calendar */
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .cal .wd{font-size:11px;color:var(--muted);text-align:center;padding-bottom:2px}
+  .cell{position:relative;aspect-ratio:1/1.05;border-radius:12px;background:#f6f0f5;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;overflow:hidden;transition:transform .1s}
+  .cell:active{transform:scale(.94)}
+  .cell .leaf{position:absolute;top:2px;inset-inline-start:4px;font-size:9px}
+  .cell .p{position:absolute;bottom:0;inset-inline-start:0;height:4px;background:var(--plum-2);width:var(--p,0%)}
+  .cell.future{color:#c4b5c1;background:#faf7f9}
+  .cell.partial{background:var(--rose-soft);color:var(--plum)}
+  .cell.done{background:linear-gradient(140deg,var(--plum),var(--plum-2));color:#fff}
+  .cell.done .p{display:none}
+  .cell.missed{background:var(--red-soft);color:var(--red)}
+  .cell.today{box-shadow:inset 0 0 0 2px var(--plum)}
+  .cell.done.today{box-shadow:inset 0 0 0 2px #fff,0 0 0 2px var(--plum)}
+  .cell.sel{outline:2px dashed var(--rose);outline-offset:2px}
+
+  .foot{text-align:center;font-size:12px;color:var(--muted)}
+
+  /* hidden log */
+  .logbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .logbar button{background:var(--plum-soft);color:var(--plum);border-radius:10px;padding:6px 12px;font-size:13px}
+  .logwrap{overflow-x:auto;margin:10px -6px 0;padding:0 6px}
+  table.log{border-collapse:separate;border-spacing:0;width:100%;font-size:12px;min-width:480px}
+  .log th{font-weight:600;color:var(--muted);font-size:11px;padding:6px 4px;text-align:center}
+  .log th span{display:block;font-size:16px}
+  .log td{padding:6px 4px;text-align:center;border-top:1px solid var(--line);white-space:nowrap}
+  .log td.d{text-align:start;font-weight:600;direction:ltr}
+  .log td.d small{display:block;color:var(--muted);font-weight:400;font-size:10.5px;direction:rtl;text-align:right}
+  .log td.y{color:var(--plum)}
+  .log td.l{color:var(--amber)}
+  .log td.n{color:var(--red)}
+  .log td.x{color:#d3c6d0}
+  .log td small.late{display:block;font-size:10px;color:var(--amber);direction:ltr}
+
+  /* modal */
+  .modal{position:fixed;inset:0;background:rgba(42,29,41,.45);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
+  .modal.show{opacity:1;pointer-events:auto}
+  .mbox{background:#fff;border-radius:28px;max-width:400px;width:100%;padding:28px 22px 20px;text-align:center;transform:scale(.9) translateY(10px);transition:transform .35s cubic-bezier(.2,1.4,.4,1);box-shadow:0 30px 60px -20px rgba(60,20,55,.5)}
+  .modal.show .mbox{transform:none}
+  .mbox .em{font-size:56px;line-height:1}
+  .mbox h2{margin:12px 0 10px;font-family:"Reem Kufi",sans-serif;font-size:26px;color:var(--plum)}
+  .mbox p{font-size:16.5px;margin:0 0 14px}
+  .mbox .meta{font-size:12.5px;color:var(--muted);margin-bottom:16px}
+  .btn{width:100%;padding:12px 14px;border-radius:14px;font-weight:600;font-size:14px;background:var(--plum);color:#fff}
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:55}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero" id="hero"></header>
+  <section class="card" id="log" hidden></section>
+  <section class="card" id="day"></section>
+  <section class="card" id="cal"></section>
+  <div class="foot">علاماتك بتنحفظ على هالجهاز وهالمتصفح ♡</div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="mbox">
+    <div class="em" id="m-em">🎉</div>
+    <h2 id="m-title"></h2>
+    <p id="m-msg"></p>
+    <div class="meta" id="m-meta"></div>
+    <button class="btn" id="m-close">يسلم قلبك ♡</button>
+  </div>
+</div>
+<canvas id="confetti"></canvas>
+
+<script>
+/* =========================================================
+   الإعدادات — غيّر تاريخ البداية من هون إذا بدك شهر ثاني
+   ========================================================= */
+const CONFIG = {
+  START: '2027-01-01',   // أول يوم (سنة-شهر-يوم)
+  DAYS: 31               // عدد الأيام
+};
+
+const ITEMS = [
+  { id:'m1',   name:'دوا قبل الفطور بساعة', icon:'💊' },
+  { id:'b',    name:'الفطور',               icon:'🍳' },
+  { id:'m2',   name:'دوا قبل الغدا بساعة',  icon:'💊' },
+  { id:'l',    name:'الغدا',                icon:'🍲' },
+  { id:'vd',   name:'فيتامين د بعد الأكل',  icon:'☀️' },
+  { id:'sidr', name:'السدر',                icon:'🌿', wed:true }
+];
+
+/* رسالة مختلفة لكل يوم بتكمّله (حسب عدد الأيام الكاملة) */
+const MESSAGES = [
+  "أول يوم خلص! البداية دايماً أصعب خطوة، وإنتِ عملتيها بكل حب، وأنا كنت معك بكل لحظة 🌱 بحبك يا حلوتي",
+  "يومين كاملين! شوي شوي، يوم ورا يوم… وأنا جنبك بكل خطوة 💜 بحبك يا حلوتي",
+  "ثلاث أيام! صرتي تعرفي الطريق، وأنا فخور فيكِ ومعك للآخر ✨ بحبك يا حلوتي",
+  "كل حبة دوا أخذتيها اليوم هي وعد صغير لحالك إنك تستاهلي تكوني بأحسن حال، وأنا هون عشان أذكّرك دايماً 🤍 بحبك يا حلوتي",
+  "خمس أيام كاملة! جسمك عم يشكرك… وأنا كمان، وما رح أتركك لحالك أبداً 🌸 بحبك يا حلوتي",
+  "اليوم أثبتيلي إنك أقوى من الكسل وأقوى من النسيان، وأنا ضهرك وسندك دايماً 💪 بحبك يا حلوتي",
+  "أسبوع كامل! سبع أيام التزام، وأنا كنت معك فيهم يوم بيوم 🎉 بحبك يا حلوتي",
+  "بلّشنا الأسبوع الثاني بنفس الهمّة… وأنا جنبك ماسك إيدك 🌿 بحبك يا حلوتي",
+  "الالتزام مش إنك تكوني مثالية، الالتزام إنك ترجعي كل يوم. وإنتِ رجعتي، وأنا رح أضل جنبك أشجعك ☀️ بحبك يا حلوتي",
+  "عشر أيام! رقم حلو، وإنتِ أحلى منه، وأنا معك لآخر يوم 🌼 بحبك يا حلوتي",
+  "صحتك أغلى إشي عندي، وأنا جنبك عشان نحافظ عليها سوا 💎 بحبك يا حلوتي",
+  "كل يوم بتخلّصيه بيقرّبك لنسخة أقوى وأريح منك، وأنا أول واحد فرحان فيكِ 🦋 بحبك يا حلوتي",
+  "إذا حسّيتي بتعب اليوم، تذكّري إنك مش لحالك… أنا معك وجنبك، وإنتِ قدّها 🤍 بحبك يا حلوتي",
+  "أسبوعين كاملين! 14 يوم وما وقفتي، وأنا كل يوم بفتخر فيكِ أكثر 🎊 بحبك يا حلوتي",
+  "نص الطريق صار وراكِ، والنص الثاني رح نمشيه سوا… وعد 🌙 بحبك يا حلوتي",
+  "ابتسامتك بتحلى لما تكوني مرتاحة، وأنا هون عشان أشوفها كل يوم 😊 بحبك يا حلوتي",
+  "التفاصيل الصغيرة اللي بتعمليها كل يوم هي اللي بتعمل الفرق الكبير، وأنا شايف كل تفصيلة منها 🌷 بحبك يا حلوتي",
+  "صار الالتزام جزء منك، وأنا معك بكل يوم فيه 🌻 بحبك يا حلوتي",
+  "فخور فيكِ بطريقة ما بتنوصف بكلمتين، وأنا جنبك مهما صار ❤️ بحبك يا حلوتي",
+  "عشرين يوم! ضايل القليل، وإنتِ ماشية بثقة وأنا ماشي جنبك 🏃‍♀️ بحبك يا حلوتي",
+  "ثلاث أسابيع! بيقولوا العادة بتنبني بـ21 يوم… وإنتِ بنيتيها، وأنا كنت معك بكل يوم فيهم 🌟 بحبك يا حلوتي",
+  "إنتِ أحلى مثال على الصبر والاهتمام بالنفس، وأنا محظوظ إني جنبك 🍃 بحبك يا حلوتي",
+  "كل علامة صح اليوم هي رسالة منك إلك: «أنا بستاهل»… وأنا بقلّك: إنتِ بتستاهلي كل الخير 💜 بحبك يا حلوتي",
+  "صرنا قراب كثير! خلّينا نكمّلها سوا بنفس الحب، أنا معك ✨ بحبك يا حلوتي",
+  "25 يوم كامل! شو هالقوة؟ ما شاء الله عليكِ، وأنا دايماً بضهرك 🔥 بحبك يا حلوتي",
+  "جسمك عم يقوى يوم عن يوم، وكل هاد لأنك ما استسلمتي، وأنا ما رح أتركك تستسلمي 🌱 بحبك يا حلوتي",
+  "كل يوم من هلأ هو خطوة نحو خط النهاية، وأنا رح أكون هناك أستناكِ 🏁 بحبك يا حلوتي",
+  "أربع أسابيع كاملة! بطلة بكل معنى الكلمة، وأنا أكبر معجب فيكِ 🎉 بحبك يا حلوتي",
+  "ضايل شوي ويخلص الشهر… والقلب مليان فخر فيكِ، وأنا معك للحظة الأخيرة 💐 بحبك يا حلوتي",
+  "يوم زيادة من الالتزام والحب لحالك، وأنا جنبك اليوم وبكرا ودايماً 🌸 بحبك يا حلوتي"
+];
+const FINAL_MSG = "خلّصتي الشهر كله! كل يوم، كل حبة، كل وجبة… كانت عشانك وعشان صحتك. وأنا كنت معك وجنبك بكل يوم فيهم، ورح أضل. إنتِ بطلتي وفخري، والله يديمك بخير وصحة دايماً 🏆 بحبك يا حلوتي ♡";
+const TITLES = ['خلّصتي اليوم!','يوم كامل ✨','برافو عليكِ','الله عليكِ!','يا بطلة!'];
+const EMOJIS = ['🎉','🌸','💜','🌟','🦋','🌷','✨'];
+
+/* ========================================================= */
+const WEEKDAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const $ = id => document.getElementById(id);
+const fD = d => `${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`;
+const fT = ts => { const d=new Date(ts); let h=d.getHours(); const ap=h<12?'ص':'م'; h=h%12||12; return `${h}:${String(d.getMinutes()).padStart(2,'0')} ${ap}`; };
+
+const [sy,sm,sd] = CONFIG.START.split('-').map(Number);
+const DAYS = CONFIG.DAYS;
+const startDate = new Date(sy,sm-1,sd);
+const dateOf = i => new Date(sy,sm-1,sd+i);
+const idxOf = ts => { const d=new Date(ts); return Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-startDate)/864e5); };
+const isWed = i => dateOf(i).getDay()===3;
+const itemsFor = i => ITEMS.filter(it => !it.wed || isWed(i));
+
+/* ?today=YYYY-MM-DD للتجربة فقط */
+let offset = 0;
+const qp = new URLSearchParams(location.search).get('today');
+if (qp){ const [a,b,c]=qp.split('-').map(Number); const t=new Date(); offset=new Date(a,b-1,c)-new Date(t.getFullYear(),t.getMonth(),t.getDate()); }
+const now = () => Date.now()+offset;
+
+const KEY = 'sahtik-' + CONFIG.START;
+let data;
+try{ data = JSON.parse(localStorage.getItem(KEY)) || {days:{}}; }catch(e){ data={days:{}}; }
+const save = () => localStorage.setItem(KEY, JSON.stringify(data));
+const todayIdx = () => idxOf(now());
+const rec = i => data.days[i] || {t:{}};
+const doneCount = i => itemsFor(i).filter(it => rec(i).t[it.id]).length;
+const isFull = i => doneCount(i) === itemsFor(i).length;
+const fullDays = () => { let n=0; for (let i=0;i<DAYS;i++) if (isFull(i)) n++; return n; };
+
+let sel = Math.max(0, Math.min(DAYS-1, todayIdx()));
+
+/* ---------- render ---------- */
+function render(){ renderHero(); renderDay(); renderCal(); if (!$('log').hidden) renderLog(); }
+
+function renderHero(){
+  const full = fullDays(), C = 2*Math.PI*40;
+  $('hero').innerHTML = `
+    <span class="pill">${fD(dateOf(0))} – ${fD(dateOf(DAYS-1))}</span>
+    <div class="hero-main">
+      <div><h1>عشانك وعشان صحتك <span class="heart" id="heart">♡</span></h1>
+      <p>شوي شوي، يوم ورا يوم. أنا بشجّعك طول الشهر.</p></div>
+      <div class="ring">
+        <svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="40" stroke="rgba(255,255,255,.15)" stroke-width="8" fill="none"/>
+        <circle cx="48" cy="48" r="40" stroke="#f3b6c8" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-full/DAYS)}" style="transition:stroke-dashoffset .8s"/></svg>
+        <div class="lbl"><b>${full}</b><span>من ${DAYS} يوم</span></div>
+      </div>
+    </div>`;
+}
+
+function msgFor(i){
+  const r = rec(i);
+  if (r.msg === -1) return FINAL_MSG;
+  if (typeof r.msg === 'number') return MESSAGES[Math.min(r.msg, MESSAGES.length-1)];
+  let n=0; for (let k=0;k<=i;k++) if (isFull(k)) n++;
+  return n>=DAYS ? FINAL_MSG : MESSAGES[Math.min(n-1, MESSAGES.length-1)];
+}
+
+function renderDay(){
+  const ti = todayIdx(), items = itemsFor(sel), dc = doneCount(sel), full = dc===items.length, d = dateOf(sel);
+  let notes = '';
+  if (ti < 0 && sel===0) notes += `<div class="note">لسّا ما بلّشنا 🌷 البداية بعد ${-ti} ${-ti===1?'يوم':'أيام'}</div>`;
+  else if (sel > ti) notes += `<div class="note">هاد اليوم لسّا ما إجا 🔒</div>`;
+  if (isWed(sel)) notes += `<div class="wed-note">🌿 اليوم أربعاء — في مهمة زيادة: <b>السدر</b></div>`;
+  const dis = sel > ti ? 'disabled' : '';
+  $('day').innerHTML = `
+    <div class="day-head">
+      <button class="nav" data-nav="-1" ${sel<=0?'disabled':''} aria-label="اليوم اللي قبل">›</button>
+      <div class="day-title"><small>اليوم ${sel+1} من ${DAYS}${sel===ti?'<span class="tag-today">اليوم</span>':''}</small>
+        <h2>${WEEKDAYS[d.getDay()]} <span class="dt">${fD(d)}</span></h2></div>
+      <button class="nav" data-nav="1" ${sel>=DAYS-1?'disabled':''} aria-label="اليوم اللي بعد">‹</button>
+    </div>
+    <div class="dprog"><div class="bar"><i style="width:${dc/items.length*100}%"></i></div><span>${dc} من ${items.length}</span></div>
+    ${notes}
+    <ul class="items">${items.map(it=>`<li><button class="item${it.wed?' sidr':''}${rec(sel).t[it.id]?' on':''}" data-id="${it.id}" ${dis} aria-pressed="${!!rec(sel).t[it.id]}">
+      <span class="ico">${it.icon}</span><span class="txt">${it.name}</span>
+      <span class="check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button></li>`).join('')}</ul>
+    ${full ? `<div class="msg-inline"><small>💌 رسالة اليوم</small>${msgFor(sel)}</div>` : ''}
+    ${sel!==ti && ti>=0 && ti<DAYS ? '<button class="back-today" data-today>رجوع لليوم</button>' : ''}`;
+}
+
+function renderCal(){
+  const ti = todayIdx();
+  const wds = ['سبت','أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة'];
+  const lead = (startDate.getDay()+1)%7;
+  let h = wds.map(w=>`<div class="wd">${w}</div>`).join('') + '<div></div>'.repeat(lead);
+  for (let i=0;i<DAYS;i++){
+    const dc = doneCount(i), n = itemsFor(i).length;
+    let c = 'cell';
+    if (i>ti) c+=' future'; else if (dc===n) c+=' done'; else if (dc>0) c+=' partial'; else if (i<ti) c+=' missed';
+    if (i===ti) c+=' today'; if (i===sel) c+=' sel';
+    h += `<button class="${c}" data-day="${i}" style="--p:${dc/n*100}%" aria-label="${fD(dateOf(i))}">${isWed(i)?'<span class="leaf">🌿</span>':''}${dateOf(i).getDate()}<span class="p"></span></button>`;
+  }
+  $('cal').innerHTML = `<h3>📅 تقويم الشهر</h3><div class="cal">${h}</div>`;
+}
+
+/* سجل الأوقات المخفي — بيفتح لما تكبس على القلب 5 مرات */
+function renderLog(){
+  const ti = Math.min(todayIdx(), DAYS-1);
+  let rows = '';
+  for (let i=0;i<DAYS;i++){
+    const its = itemsFor(i).map(x=>x.id);
+    const cells = ITEMS.map(it=>{
+      if (!its.includes(it.id)) return '<td class="x">—</td>';
+      const t = rec(i).t[it.id];
+      if (t) return idxOf(t)===i ? `<td class="y">${fT(t)}</td>` : `<td class="l">${fT(t)}<small class="late">${fD(new Date(t))}</small></td>`;
+      return i<=ti ? '<td class="n">✗</td>' : '<td class="x">·</td>';
+    }).join('');
+    rows += `<tr><td class="d">${fD(dateOf(i))}<small>${WEEKDAYS[dateOf(i).getDay()]}</small></td>${cells}</tr>`;
+  }
+  $('log').innerHTML = `<div class="logbar"><h3 style="margin:0">🕒 سجل الأوقات</h3><button data-closelog>إغلاق</button></div>
+    <div class="logwrap"><table class="log"><thead><tr><th>اليوم</th>${ITEMS.map(it=>`<th><span>${it.icon}</span>${it.name.split(' ').slice(0,3).join(' ')}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+/* ---------- actions ---------- */
+function toggle(id){
+  const i = sel; if (i > todayIdx()) return;
+  const wasFull = isFull(i);
+  const r = data.days[i] || (data.days[i] = {t:{}});
+  if (r.t[id]) delete r.t[id]; else r.t[id] = now();
+  if (!wasFull && isFull(i) && r.msg === undefined){ const n = fullDays(); r.msg = n>=DAYS ? -1 : n-1; }
+  save(); render();
+  if (!wasFull && isFull(i)) celebrate(i);
+  if (navigator.vibrate) navigator.vibrate(12);
+}
+
+function celebrate(i){
+  const r = rec(i), n = r.msg===-1 ? DAYS : r.msg+1;
+  $('m-em').textContent = r.msg===-1 ? '🏆' : EMOJIS[n % EMOJIS.length];
+  $('m-title').textContent = r.msg===-1 ? 'خلّصتي الشهر!' : TITLES[n % TITLES.length];
+  $('m-msg').textContent = msgFor(i);
+  $('m-meta').textContent = `${fullDays()} من ${DAYS} يوم`;
+  $('modal').classList.add('show');
+  confetti();
+}
+
+let taps = 0, tapT;
+document.addEventListener('click', e=>{
+  if (e.target.id==='heart'){
+    taps++; clearTimeout(tapT); tapT = setTimeout(()=>taps=0, 1500);
+    if (taps>=5){ taps=0; $('log').hidden=false; renderLog(); $('log').scrollIntoView({behavior:'smooth'}); }
+    return;
+  }
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.id) toggle(b.dataset.id);
+  else if (b.dataset.nav){ sel = Math.max(0, Math.min(DAYS-1, sel + +b.dataset.nav)); renderDay(); renderCal(); }
+  else if (b.dataset.day){ sel = +b.dataset.day; renderDay(); renderCal(); $('day').scrollIntoView({behavior:'smooth',block:'start'}); }
+  else if ('today' in b.dataset){ sel = todayIdx(); renderDay(); renderCal(); }
+  else if ('closelog' in b.dataset){ $('log').hidden = true; }
+  else if (b.id==='m-close') $('modal').classList.remove('show');
+});
+$('modal').addEventListener('click', e=>{ if (e.target.id==='modal') $('modal').classList.remove('show'); });
+document.addEventListener('visibilitychange', ()=>{ if (!document.hidden) render(); });
+
+/* ---------- confetti ---------- */
+function confetti(){
+  const cv=$('confetti'), ctx=cv.getContext('2d'), dpr=devicePixelRatio||1;
+  cv.width=innerWidth*dpr; cv.height=innerHeight*dpr; ctx.scale(dpr,dpr);
+  const cols=['#5b2a55','#8a4a7d','#e7a3b7','#f3c98b','#4f8a5f','#ffffff'];
+  const ps=Array.from({length:150},()=>({x:innerWidth/2+(Math.random()-.5)*80,y:innerHeight*.45,vx:(Math.random()-.5)*12,vy:-Math.random()*13-4,r:Math.random()*6+3,c:cols[Math.random()*cols.length|0],a:Math.random()*6,va:(Math.random()-.5)*.3}));
+  let f=0;
+  (function tick(){
+    ctx.clearRect(0,0,innerWidth,innerHeight);
+    ps.forEach(p=>{ p.vy+=.32; p.vx*=.99; p.x+=p.vx; p.y+=p.vy; p.a+=p.va;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.a); ctx.fillStyle=p.c; ctx.globalAlpha=Math.max(0,1-f/150); ctx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2); ctx.restore(); });
+    if (++f<150) requestAnimationFrame(tick); else ctx.clearRect(0,0,innerWidth,innerHeight);
+  })();
+}
+
+render();
+</script>
+</body>
+</html>
